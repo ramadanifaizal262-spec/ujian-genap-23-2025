@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ujian Praktek</title>
+</head>
+<body>
+
+<script>
+let jumlahTransaksi = [];
+let totalDiskon = 0;
+let totalPendapatan = 0;
+
+let jumlahSesi = parseInt(prompt("Masukkan jumlah transaksi"));
+
+for (let i = 0; i < jumlahSesi; i++) {
+  console.log("=== Transaksi Ke-" + (i + 1) + " ===");
+
+  let jenisBaju = prompt("Masukkan jenis baju");
+  let hargaSatuan = parseInt(prompt("Masukkan harga satuan"));
+  let jumlahBaju = parseInt(prompt("Masukkan jumlah baju"));
+  let sesi = prompt("Masukkan sesi (pagi / siang / malam)");
+
+  let totalHarga = hargaSatuan * jumlahBaju;
+  let diskon = 0;
+
+
+  if (sesi === "pagi") {
+    if (jumlahBaju > 10 && jumlahBaju <= 20) {
+      diskon = hargaSatuan * (jumlahBaju - 10) * 0.10;
+	  
+    } else if (jumlahBaju > 20) {
+      diskon =
+        hargaSatuan * 10 * 0.10 +
+        hargaSatuan * (jumlahBaju - 20) * 0.22;
+    }
+  } 
+  else if (sesi === "malam") {
+    if (jumlahBaju <= 10) {
+      diskon = totalHarga * 0.05;
+	  
+    } else if (jumlahBaju <= 20) {
+      diskon =
+        hargaSatuan * 10 * 0.10 +
+        hargaSatuan * (jumlahBaju - 10) * 0.18;
+    } else {
+      diskon =
+        hargaSatuan * 10 * 0.15 +
+        hargaSatuan * 10 * 0.25 +
+        hargaSatuan * (jumlahBaju - 20) * 0.35;
+    }
+  }if (sesi === "siang") {
+  diskon= 0;
+  }
+ 
+
+  let totalBayar = totalHarga - diskon;
+
+  totalDiskon += diskon;
+  totalPendapatan += totalBayar;
+  jumlahTransaksi++;
+
+  console.log("Jenis Baju   :", jenisBaju);
+  console.log("Harga Satuan :", hargaSatuan);
+  console.log("Jumlah Baju  :", jumlahBaju);
+  console.log("Sesi         :", sesi);
+  console.log("Diskon       :", diskon);
+  console.log("Total Bayar  :", totalBayar);
+}
+
+console.log("=== REKAP HASIL PENJUALAN ===");
+console.log("Total Transaksi:", jumlahTransaksi);
+console.log("Total Diskon: Rp", totalDiskon);
+console.log("Total Pendapatan: Rp", totalPendapatan);
+console.log( "Pendapatan Rata-rata : Rp",totalPendapatan);
+</script>
+
+</body>
+</html>
